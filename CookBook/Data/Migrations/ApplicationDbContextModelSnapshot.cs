@@ -72,7 +72,8 @@ namespace CookBook.Data.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("RecipeId")
                         .HasColumnType("int");
@@ -410,7 +411,7 @@ namespace CookBook.Data.Migrations
             modelBuilder.Entity("CookBook.Models.Ingredient", b =>
                 {
                     b.HasOne("CookBook.Models.Recipe", "Recipe")
-                        .WithMany()
+                        .WithMany("Ingredients")
                         .HasForeignKey("RecipeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -483,6 +484,11 @@ namespace CookBook.Data.Migrations
             modelBuilder.Entity("CookBook.Models.Category", b =>
                 {
                     b.Navigation("Recipes");
+                });
+
+            modelBuilder.Entity("CookBook.Models.Recipe", b =>
+                {
+                    b.Navigation("Ingredients");
                 });
 #pragma warning restore 612, 618
         }
