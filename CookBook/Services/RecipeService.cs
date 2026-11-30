@@ -36,6 +36,7 @@ namespace CookBook.Services
 		{
 			return _context.Recipes
 				.Include(r => r.Category)
+				.Include(r => r.Ingredients)
 				.FirstOrDefault(r => r.Id == id);
 		}
 
