@@ -24,6 +24,12 @@
 				}
 			</ul>
 		}
+
+		<form asp-controller="Ingredients" asp-action="Add" method="post" class="d-flex gap-2 mt-2">
+			<input type="hidden" name="RecipeId" value="@Model.Id" />
+			<input type="text" name="Name" class="form-control" placeholder="Нова съставка..." required minlength="2" maxlength="100" />
+			<button type="submit" class="btn btn-success">Добави</button>
+		</form>
 	</div>
 </div>
 <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning mt-3">Редактирай</a>
