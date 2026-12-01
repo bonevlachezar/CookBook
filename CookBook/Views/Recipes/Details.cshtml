@@ -20,7 +20,12 @@
 			<ul>
 				@foreach (var i in Model.Ingredients)
 				{
-					<li>@i.Name</li>
+					<li class="d-flex align-items-center gap-2 mb-1">
+						@i.Name
+						<form asp-controller="Ingredients" asp-action="Delete" asp-route-id="@i.Id" method="post">
+							<button type="submit" class="btn btn-sm btn-outline-danger py-0">✖</button>
+						</form>
+					</li>
 				}
 			</ul>
 		}
