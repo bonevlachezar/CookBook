@@ -2,6 +2,7 @@
 using CookBook.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CookBook.Controllers
 {
@@ -13,7 +14,7 @@ namespace CookBook.Controllers
 		private readonly IRecipeService _recipeService;
 
 
-		public RecipesController(IRecipeService recipeService,ICategoryService categoryService)
+		public RecipesController(IRecipeService recipeService, ICategoryService categoryService)
 		{
 			_recipeService = recipeService;
 			_categoryService = categoryService;
@@ -40,6 +41,7 @@ namespace CookBook.Controllers
 			return View(recipe);
 		}
 
+		[Authorize]
 		public IActionResult Create()
 		{
 			ViewBag.Categories = new SelectList(_categoryService.GetAll(), "Id", "Name");
@@ -48,6 +50,7 @@ namespace CookBook.Controllers
 
 		[HttpPost]
 		[ValidateAntiForgeryToken]
+		[Authorize]
 		public IActionResult Create(Recipe recipe)
 		{
 			if (!ModelState.IsValid)
@@ -61,6 +64,7 @@ namespace CookBook.Controllers
 			return RedirectToAction(nameof(Index));
 		}
 
+		[Authorize]
 		public IActionResult Edit(int id)
 		{
 			Recipe? recipe = _recipeService.GetById(id);
@@ -76,6 +80,7 @@ namespace CookBook.Controllers
 
 		[HttpPost]
 		[ValidateAntiForgeryToken]
+		[Authorize]
 		public IActionResult Edit(Recipe recipe)
 		{
 			if (!ModelState.IsValid)
@@ -89,6 +94,7 @@ namespace CookBook.Controllers
 			return RedirectToAction(nameof(Details), new { id = recipe.Id });
 		}
 
+		[Authorize(Roles = "Administrator")]
 		public IActionResult Delete(int id)
 		{
 			Recipe? recipe = _recipeService.GetById(id);
@@ -101,8 +107,10 @@ namespace CookBook.Controllers
 			return View(recipe);
 		}
 
+
 		[HttpPost, ActionName("Delete")]
 		[ValidateAntiForgeryToken]
+		[Authorize(Roles = "Administrator")]
 		public IActionResult DeleteConfirmed(int id)
 		{
 			Recipe? recipe = _recipeService.GetById(id);

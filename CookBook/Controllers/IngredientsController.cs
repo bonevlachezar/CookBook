@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using CookBook.Models;
 using CookBook.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CookBook.Controllers
 {
@@ -15,7 +16,7 @@ namespace CookBook.Controllers
 
 		[HttpPost]
 		[ValidateAntiForgeryToken]
-
+		[Authorize]
 		public IActionResult Add(Ingredient ingredient)
 		{
 			if (ModelState.IsValid)
@@ -29,6 +30,7 @@ namespace CookBook.Controllers
 		
 		[HttpPost]
 		[ValidateAntiForgeryToken]
+		[Authorize]
 		public IActionResult Delete(int id)
 		{
 			Ingredient? ingredient = _ingredientService.GetById(id);
