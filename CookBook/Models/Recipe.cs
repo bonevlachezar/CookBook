@@ -28,6 +28,7 @@ namespace CookBook.Models
 		public Category? Category { get; set; }
 
 		public List<Ingredient> Ingredients { get; set; } = new();
+		public List<Comment> Comments { get; set; } = new();
 	}
 }
 
