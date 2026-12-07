@@ -20,11 +20,26 @@ namespace CookBook.Controllers
 			_categoryService = categoryService;
 		}
 
-		public IActionResult Index(string? search)
+		public IActionResult Index(string? search, int pageNumber = 1)
 		{
-			List<Recipe> recipes = _recipeService.GetAll(search);
+			int pageSize = 5;
+			int totalPages = (int)Math.Ceiling(_recipeService.GetCount(search) / (double)pageSize);
+
+			if (pageNumber > totalPages)
+			{
+				pageNumber = totalPages;
+			}
+
+			if (pageNumber < 1)
+			{
+				pageNumber = 1;
+			}
+
+			List<Recipe> recipes = _recipeService.GetPage(search, pageNumber, pageSize);
 
 			ViewData["Search"] = search;
+			ViewBag.PageNumber = pageNumber;
+			ViewBag.TotalPages = totalPages;
 
 			return View(recipes);
 		}

@@ -31,6 +31,22 @@ namespace CookBook.Services
 				.Where(r => search == null || r.Name.Contains(search))
 				.ToList();
 		}
+		public List<Recipe> GetPage(string? search, int pageNumber, int pageSize)
+		{
+			return _context.Recipes
+				.Where(r => search == null || r.Name.Contains(search))
+				.OrderBy(r => r.Id)
+				.Skip((pageNumber - 1) * pageSize)
+				.Take(pageSize)
+				.ToList();
+		}
+
+		public int GetCount(string? search)
+		{
+			return _context.Recipes
+				.Count(r => search == null || r.Name.Contains(search));
+		}
+		
 
 		public Recipe? GetById(int id)
 		{
