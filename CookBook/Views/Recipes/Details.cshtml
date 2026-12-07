@@ -40,3 +40,32 @@
 <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning mt-3">Редактирай</a>
 <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger mt-3">Изтрий</a>
 <a asp-action="Index" class="btn btn-secondary mt-3">Назад към списъка</a>
+
+<h4 class="mt-4">Коментари</h4>
+@foreach (var c in Model.Comments.OrderByDescending(c => c.CreatedAt))
+{
+	<div class="border rounded p-2 mb-2">
+		<strong>@(c.User?.UserName?.Split('@')[0] ?? "Потребител")</strong>
+		<small class="text-muted">@c.CreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
+		<p class="mb-1">@c.Text</p>
+		@if (User.IsInRole("Administrator"))
+		{
+			<form asp-controller="Comments" asp-action="Delete" asp-route-id="@c.Id" method="post">
+				<button type="submit" class="btn btn-sm btn-outline-danger py-0">✖</button>
+			</form>
+		}
+	</div>
+}
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+	<form asp-controller="Comments" asp-action="Add" method="post">
+		<input type="hidden" name="RecipeId" value="@Model.Id" />
+		<textarea name="Text" class="form-control mb-2" placeholder="Напиши коментар..." required minlength="2" maxlength="500"></textarea>
+		<button type="submit" class="btn btn-success">Коментирай</button>
+	</form>
+}
+else
+{
+	<p class="text-muted">Влез в профила си, за да коментираш.</p>
+}
