@@ -52,5 +52,61 @@ namespace CookBook.Tests
 
 			Assert.Equal(2, _context.Recipes.Count());
 		}
+
+		[Fact]
+		public void GetAll_WithSearch_ReturnsOnlyMatching()
+		{
+			List<Recipe> result = _service.GetAll("soup");
+
+			Assert.Equal(2, result.Count);
+		}
+
+		[Fact]
+		public void GetById_ExistingId_ReturnsRecipeWithCategory()
+		{
+			Recipe? result = _service.GetById(1);
+
+			Assert.NotNull(result);
+			Assert.Equal("Tomato soup", result.Name);
+			Assert.Equal("Soups", result.Category?.Name);
+		}
+
+		[Fact]
+		public void GetPage_SecondPage_ReturnsRemainingRecipes()
+		{
+			List<Recipe> result = _service.GetPage(null, 2, 2);
+
+			Assert.Single(result);
+			Assert.Equal(3, result[0].Id);
+		}
+
+		[Fact]
+		public void GetCount_WithSearch_CountsOnlyMatching()
+		{
+			int result = _service.GetCount("soup");
+
+			Assert.Equal(2, result);
+		}
+
+		[Fact]
+		public void Add_SavesRecipe()
+		{
+			_service.Add(new Recipe { Name = "Salad", Description = "Green salad", Minutes = 10, CategoryId = 1 });
+
+			Assert.Equal(4, _context.Recipes.Count());
+		}
+
+		[Fact]
+		public void Update_ChangesRecipe()
+		{
+			Recipe recipe = _context.Recipes.First(r => r.Id == 1);
+			recipe.Name = "New name";
+
+			_service.Update(recipe);
+
+			Assert.Equal("New name", _context.Recipes.First(r => r.Id == 1).Name);
+		}
+
+		
 	}
 }
