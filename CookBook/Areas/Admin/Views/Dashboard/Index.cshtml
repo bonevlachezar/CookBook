@@ -1,0 +1,10 @@
+﻿@{
+	ViewData["Title"] = "Админ панел";
+}
+
+<h1>Админ панел</h1>
+<p>Рецепти: <strong>@ViewBag.RecipesCount</strong></p>
+<p>Категории: <strong>@ViewBag.CategoriesCount</strong></p>
+
+<a asp-area="" asp-controller="Recipes" asp-action="Index" class="btn btn-primary">Управление на рецепти</a>
+<a asp-area="" asp-controller="Categories" asp-action="Index" class="btn btn-primary">Управление на категории</a>

@@ -24,8 +24,17 @@ namespace CookBook.Controllers
         {
             return View();
         }
+		public IActionResult StatusError(int code)
+		{
+			if (code == 404)
+			{
+				return View("PageNotFound");
+			}
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+			return View("Error", new ErrorViewModel { RequestId = HttpContext.TraceIdentifier });
+		}
+
+		[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
