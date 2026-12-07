@@ -58,3 +58,8 @@ FavoriteRecipe засега е само модел и таблица, без с�
 
 ## Източник
 Рецептите са вдъхновени от supichka.com
+
+## Тестове
+- 20 unit теста с xUnit и база в паметта (EF Core InMemory)
+- Покритие на service-ите: 100%
+- Пускане: Test -> Run All Tests
